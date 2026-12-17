@@ -27,7 +27,7 @@ def mars_hash(message: bytes) -> bytes:
     padded = _md_pad(message)
     H = H0
     for i in range(0, len(padded), BLOCK_SIZE):
-        m_i = padded[i:i + BLOCK_SIZE]          # блок сообщения = ключ
+        m_i = padded[i:i + BLOCK_SIZE]
         E_out = _encrypt_with_key_block(H, m_i) # E_{m_i}(H)
         H = bytes(a ^ b for a, b in zip(E_out, H))
     return H
